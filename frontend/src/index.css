@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* Custom theme colors for glassmorphism & dark aesthetic */
+:root {
+  --frost-glass-bg: rgba(255, 255, 255, 0.05);
+  --frost-border: rgba(255, 255, 255, 0.2);
+  --deep-blue-bg: #0B1A2C;
+  --gradient-accent: linear-gradient(135deg, #00BFFF, #6A5ACD);
+  --text-light: #E0E8F9;
+  --shadow-glow: rgba(0, 191, 255, 0.25);
+  --card-hover: rgba(255, 255, 255, 0.1);
+  --pattern-icon-color: rgba(0, 191, 255, 0.07);
+}
+
+body {
+  background: linear-gradient(120deg, #0B1A2C 0%, #051021 100%);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  color: var(--text-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gradient-accent);
+  color: #fff;
+}
+
+/* Scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #00BFFF transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #00BFFF;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #1E90FF;
+}
+
+/* Glass card base style */
+.glass-card {
+  background: var(--frost-glass-bg);
+  border: 1px solid var(--frost-border);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px var(--shadow-glow);
+  transition: all 0.3s ease;
+  padding: 1.5rem;
+}
+
+/* Glass hover effect */
+.glass-card:hover {
+  background: var(--card-hover);
+  box-shadow: 0 12px 40px var(--shadow-glow);
+  transform: translateY(-5px);
+}
+
+/* Buttons with neon/glow effect */
+.btn-neon {
+  background: transparent;
+  border: 1px solid #00BFFF;
+  border-radius: 10px;
+  color: #00BFFF;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, #00BFFF 0%, transparent 70%);
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.btn-neon:hover::before {
+  opacity: 0.3;
+  transform: rotate(45deg);
+}
+
+.btn-neon:hover {
+  color: #fff;
+  background: var(--gradient-accent);
+  box-shadow: 0 0 20px #00BFFF, 0 0 40px #6A5ACD;
+}
+
+/* Text gradient effect */
+.text-gradient {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Input fields for glassmorphism effect */
+.input-glass {
+  background: var(--frost-glass-bg);
+  border: 1px solid var(--frost-border);
+  border-radius: 12px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 0.5rem 1rem;
+  color: var(--text-light);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-glass:focus {
+  border: 1px solid #00BFFF;
+  box-shadow: 0 0 10px #00BFFF;
+}
+
+/* Healthcare icon SVG pattern background */
+.healthcare-bg {
+  background-color: #0b1a2c;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%2300BFFF" fill-opacity="0.07" height="100" width="100" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 7l-5 5-5-5h3V2h4v5zM5 19h14v2H5z"/></svg>'),
+                    url('data:image/svg+xml;utf8,<svg fill="%2300BFFF" fill-opacity="0.07" height="100" width="100" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/></svg>'),
+                    url('data:image/svg+xml;utf8,<svg fill="%2300BFFF" fill-opacity="0.07" height="100" width="100" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 14l-4 0-3-7 6 0z"/></svg>');
+  background-repeat: repeat;
+  background-position: 0 0, 50px 50px, 25px 75px;
+  background-size: 60px 60px, 80px 80px, 40px 40px;
+}
